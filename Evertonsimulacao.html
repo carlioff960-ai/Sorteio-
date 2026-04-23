@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorteio ao Vivo - Everton Simulação</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  background: url('https://images.unsplash.com/photo-1519681393784-d120267933ba') no-repeat center center/cover;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.7);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.participar {
+  background: #00c853;
+  color: white;
+}
+
+.sortear {
+  background: #ff5252;
+  color: white;
+}
+
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin-top: 10px;
+}
+
+.lista {
+  margin-top: 20px;
+  max-height: 200px;
+  overflow-y: auto;
+  background: rgba(255,255,255,0.1);
+  padding: 10px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+  <h1>✈️ Sorteio ao Vivo - Brasília → Fortaleza (A321)</h1>
+  <p>Participe e concorra a um Gift Card de R$30!</p>
+
+  <input type="text" id="nome" placeholder="Digite seu nome">
+  <br>
+  <button class="participar" onclick="participar()">Participar do Sorteio</button>
+
+  <div class="lista" id="lista"></div>
+
+  <button class="sortear" onclick="sortear()">Sortear Ganhador</button>
+
+  <h2 id="ganhador"></h2>
+</div>
+
+<script>
+let participantes = [];
+
+function participar() {
+  const nome = document.getElementById('nome').value;
+
+  if(nome === '') {
+    alert('Digite seu nome!');
+    return;
+  }
+
+  participantes.push(nome);
+
+  atualizarLista();
+
+  // REDIRECIONAR PARA SUA LIVE
+  window.location.href = "https://www.youtube.com/live/pX0vAFZI63U?si=p9GB_FRn-H4rX_-B";
+}
+
+function atualizarLista() {
+  const lista = document.getElementById('lista');
+  lista.innerHTML = '';
+
+  participantes.forEach(p => {
+    lista.innerHTML += `<p>${p}</p>`;
+  });
+}
+
+function sortear() {
+  if(participantes.length === 0) {
+    alert('Nenhum participante!');
+    return;
+  }
+
+  const vencedor = participantes[Math.floor(Math.random() * participantes.length)];
+
+  document.getElementById('ganhador').innerText = '🎉 Ganhador: ' + vencedor;
+}
+</script>
+
+</body>
+</html>
